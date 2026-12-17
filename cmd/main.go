@@ -3,8 +3,11 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
+	"os"
+	"runtime"
 
 	types "github.com/bharathreddy-97/resto_roulette/Types"
 	database "github.com/bharathreddy-97/resto_roulette/databases"
@@ -15,9 +18,6 @@ const (
 )
 
 func main() {
-
-	//database.FetchRestaurans(context.Background())
-
 	mux := http.NewServeMux()
 	mux.HandleFunc("/restaurants", restaurants)
 	mux.HandleFunc("/vote", voteRestaurant)
@@ -44,8 +44,19 @@ func getRestaurants(rw http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	type Response struct {
+		Restuarants []*types.Restaurants `json:"restaurants"`
+		SystemInfo  string               `json:"system_info"`
+	}
+
+	var response = Response{}
+	response.Restuarants = restaurants
+	host, _ := os.Hostname()
+	os := runtime.GOOS
+	response.SystemInfo = fmt.Sprintf("Host name: %s, OS name: %s", host, os)
+
 	rw.Header().Set("Content-Type", "application/json")
-	bytesData, _ := json.Marshal(&restaurants)
+	bytesData, _ := json.Marshal(&response)
 	rw.Write(bytesData)
 }
 

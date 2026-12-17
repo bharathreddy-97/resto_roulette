@@ -1,8 +1,8 @@
-    CREATE IF NOT EXISTS DATABASE myapp;
+    CREATE DATABASE IF NOT EXISTS  myapp;
 
     USE myapp;
 
-    CREATE IF NOT EXISTS TABLE Restaurants(
+    CREATE TABLE IF NOT EXISTS  Restaurants(
         Id INT AUTO_INCREMENT PRIMARY KEY,
         name VARCHAR(250),
         food_type VARCHAR(250)

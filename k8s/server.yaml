@@ -1,0 +1,49 @@
+# web.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: resto
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: resto
+  template:
+    metadata:
+      labels:
+        app: resto
+    spec:
+      containers:
+        - name: resto
+          image: resto:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          # env:
+          #   - name: DB_HOST
+          #     value: mysql
+          #   - name: DB_PORT
+          #     value: "3306"
+          #   - name: DB_NAME
+          #     valueFrom:
+          #       secretKeyRef:
+          #         name: mysql-secret
+          #         key: MYSQL_DATABASE
+          #   - name: DB_PASSWORD
+          #     valueFrom:
+          #       secretKeyRef:
+          #         name: mysql-secret
+          #         key: MYSQL_ROOT_PASSWORD
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: resto
+spec:
+  type: ClusterIP
+  selector:
+    app: resto
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

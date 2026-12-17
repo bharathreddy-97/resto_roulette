@@ -15,7 +15,7 @@ var configForRestaurants = dBConfig{
 	dBName:   "myapp",
 }
 
-func FetchRestaurants(ctx context.Context) ([]types.Restaurants, error) {
+func FetchRestaurants(ctx context.Context) ([]*types.Restaurants, error) {
 	db, err := configForRestaurants.connectToDb()
 	if err != nil {
 		fmt.Println("error connecting to db", err.Error())
@@ -33,14 +33,14 @@ func FetchRestaurants(ctx context.Context) ([]types.Restaurants, error) {
 		return nil, err
 	}
 
-	var restaurants = make([]types.Restaurants, 0)
+	var restaurants = make([]*types.Restaurants, 0)
 	for rows.Next() {
 		restaurant := types.Restaurants{}
 		if err := rows.Scan(&restaurant.Name, &restaurant.FoodType); err != nil {
 			fmt.Println("error while scanning rows ", err.Error())
 			return nil, err
 		}
-		restaurants = append(restaurants, restaurant)
+		restaurants = append(restaurants, &restaurant)
 	}
 
 	return restaurants, nil
